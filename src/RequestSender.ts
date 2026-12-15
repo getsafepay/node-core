@@ -70,10 +70,15 @@ export class RequestSender {
   }
 
   _makeAuthHeader(auth: string | null): [string, string | null] {
+    const authType = this._safepay.getApiField("authType");
+    // Each request carries exactly one credential: Passport issuance refuses
+    // a checkout secret sent together with any other.
     const authHeader =
-      this._safepay.getApiField("authType") === "secret"
+      authType === "secret"
         ? "x-sfpy-merchant-secret"
-        : "Authorization";
+        : authType === "checkout_secret"
+          ? "x-sfpy-checkout-secret"
+          : "Authorization";
     const authPrefix =
       this._safepay.getApiField("authType") === "jwt" ? "Bearer " : "";
     const authValue = auth

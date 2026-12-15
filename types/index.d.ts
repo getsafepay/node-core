@@ -11,6 +11,7 @@
 ///<reference path='./Order/Tracker.d.ts' />
 ///<reference path='./Order/Discount.d.ts' />
 ///<reference path='./Order/Vault.d.ts' />
+///<reference path='./Order/Passport.d.ts' />
 ///<reference path='./Payments/Session.d.ts' />
 ///<reference path='./User/SignUp.d.ts' />
 ///<reference path='./User/Password.d.ts' />
@@ -52,6 +53,7 @@ declare module "@sfpy/node-core" {
       cancel: Safepay.Order.Cancel;
       discount: Safepay.Order.Discount;
       vault: Safepay.Order.Vault;
+      passport: Safepay.Order.Passport;
     };
 
     payments: {
