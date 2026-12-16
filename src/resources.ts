@@ -6,6 +6,7 @@ import { PaymentMethods } from "./resources/Customers/PaymentMethods.js";
 import { Cancel } from "./resources/Order/Cancel.js";
 import { Configure } from "./resources/Order/Configure.js";
 import { Tracker } from "./resources/Order/Tracker.js";
+import { Passport as CheckoutPassport } from "./resources/Order/Passport.js";
 import { Session } from "./resources/Payments/Session.js";
 import { SignUp } from "./resources/User/SignUp.js";
 import { Password } from "./resources/User/Password.js";
@@ -33,6 +34,7 @@ export const Order = resourceNamespace("order", {
   Cancel: Cancel,
   Discount: Discount,
   Vault: Vault,
+  Passport: CheckoutPassport,
 });
 
 export const Payments = resourceNamespace("payments", {

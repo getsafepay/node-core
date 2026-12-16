@@ -11,12 +11,18 @@ export class SafepayError extends Error {
    * `{ response_code: "51", merchant_advice: { code, code_raw } }`.
    */
   readonly data?: unknown;
+  /**
+   * The API's stable error code, when it sent one. Passport v2 errors carry
+   * one, e.g. `invalid_token`, `token_expired` or `checkout_in_progress`.
+   */
+  readonly code?: string;
 
   constructor(raw: SafepayRawError = {}, type: string | null = null) {
     super(raw.message);
     this.type = type || this.constructor.name;
     this.status = raw.status;
     this.data = raw.data ?? undefined;
+    this.code = raw.code ?? undefined;
     // @ts-ignore
     this.message = raw.message;
   }

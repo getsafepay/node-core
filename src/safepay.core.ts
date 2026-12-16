@@ -12,7 +12,10 @@ const DEFAULT_HOST = "api.getsafepay.com";
 
 const DEFAULT_TIMEOUT = 80000;
 const DEFAULT_AUTH_TYPE = "secret";
-const AUTH_TYPES = ["jwt", "secret"];
+// secret: the merchant secret key. jwt: a session token or Passport, sent as
+// a Bearer token. checkout_secret: a checkout's secret (cks_...), which only
+// gets Passports for its own tracker (order.passport.create).
+const AUTH_TYPES = ["jwt", "secret", "checkout_secret"];
 const ALLOWED_CONFIG_PROPERTIES = ["httpClient", "timeout", "host", "authType"];
 
 type RequestSenderFactory = (safepay: SafepayObject) => RequestSender;
@@ -49,10 +52,10 @@ export function createSafepay(
 
     this._prepResources();
 
-    if (this._api.authType === DEFAULT_AUTH_TYPE) {
-      this._setSecretKey(key);
-    } else {
+    if (this._api.authType === "jwt") {
       this._setSessionKey(key);
+    } else {
+      this._setSecretKey(key);
     }
 
     this._setApiField("authType", this._api.authType);

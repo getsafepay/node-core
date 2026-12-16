@@ -35,9 +35,13 @@ declare module "@sfpy/node-core" {
       host?: string;
 
       /**
-       * Specify the authType to authenticate e.g either secret or jwt
+       * How the key is sent:
+       * - "secret": the merchant secret key (X-SFPY-MERCHANT-SECRET).
+       * - "jwt": a session token or Passport v2 (Authorization: Bearer).
+       * - "checkout_secret": a checkout secret (cks_..., X-SFPY-CHECKOUT-SECRET),
+       *   which only gets Passports for its tracker (order.passport.create).
        */
-      authType?: "jwt" | "secret";
+      authType?: "jwt" | "secret" | "checkout_secret";
 
       /**
        * Use a custom http client, rather than relying on Node libraries.

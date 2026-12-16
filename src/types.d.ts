@@ -39,6 +39,8 @@ export type SafepayRawError = {
    * details, e.g. `{ response_code: "51", merchant_advice: { code, code_raw } }`.
    */
   data?: unknown;
+  /** The API's stable error code, e.g. a Passport v2 error's `invalid_token`. */
+  code?: string;
 };
 
 export type MethodSpec = {
@@ -127,6 +129,7 @@ export type UserProvidedConfig = {
 export enum AuthTypes {
   Jwt = "jwt",
   Secret = "secret",
+  CheckoutSecret = "checkout_secret",
 }
 
 export type Env = "development" | "sandbox" | "production";
