@@ -130,6 +130,10 @@ The checkout secret client sends only `X-SFPY-CHECKOUT-SECRET`; the endpoint
 refuses a request carrying any other credential. Keep the checkout secret and
 the Passport out of URLs, logs and `localStorage`.
 
+Runnable examples, including renewing the Passport before it expires and
+handling its error codes, are in
+[examples/passportv2](examples/passportv2/README.md).
+
 ### Errors
 
 Failed requests reject with a `SafepayError` subclass that carries `status`,
